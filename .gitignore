@@ -1,0 +1,7 @@
+# Soubory z eet.gov.cz a testovací certifikáty si každý stáhne sám.
+/eet/
+/playground/
+*.p12
+*.pem
+*.crt
+/vendor/

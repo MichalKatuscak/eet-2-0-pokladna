@@ -1,0 +1,16 @@
+# Náčrt, nespouštěný. Klíče retry_strategy podle dokumentace Symfony 7.4 (messenger.rst).
+framework:
+    messenger:
+        failure_transport: eet_failed
+        transports:
+            eet:
+                dsn: 'doctrine://default?queue_name=eet'   # stejná DB jako tržby -> outbox v jedné transakci
+                retry_strategy:
+                    max_retries: 10
+                    delay: 2000
+                    multiplier: 2
+                    max_delay: 300000
+                    jitter: 0.1
+            eet_failed: 'doctrine://default?queue_name=eet_failed'
+        routing:
+            App\Eet\OdeslatTrzbu: eet

@@ -1,0 +1,13 @@
+{
+    "name": "michalkatuscak/eet-2-0-pokladna",
+    "description": "Ukázka napojení pokladny na EET 2.0 v PHP: uložení tržby, podpis WS-Security, opakování s novým UUID, simulované odpovědi finanční správy.",
+    "type": "project",
+    "license": "MIT",
+    "require": {
+        "php": ">=8.2",
+        "ext-dom": "*",
+        "ext-libxml": "*",
+        "ext-openssl": "*",
+        "ext-pdo_sqlite": "*"
+    }
+}
