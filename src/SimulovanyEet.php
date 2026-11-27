@@ -32,10 +32,10 @@ final class SimulovanyEet
         $odp = $doc->createElementNS(EetMessage::NS_EET, 'eet:Odpoved');
         $body->appendChild($odp);
         $h = $doc->createElementNS(EetMessage::NS_EET, 'eet:Hlavicka');
-        $h->setAttribute('uuid_zpravy', $uuid);
         $odp->appendChild($h);
 
         if ($krok === 'pok') {
+            $h->setAttribute('uuid_zpravy', $uuid);
             $h->setAttribute('dat_prij', $datPrij);
             $p = $doc->createElementNS(EetMessage::NS_EET, 'eet:Potvrzeni');
             $p->setAttribute('pok', EetMessage::uuid4() . '-ff');
@@ -43,6 +43,7 @@ final class SimulovanyEet
             $odp->appendChild($p);
         } else {
             $kod = (int) substr($krok, strlen('chyba:'));
+            // Jako příklady chyb ve specifikaci: hlavička bez uuid_zpravy.
             $h->setAttribute('dat_odmit', $datPrij);
             $texty = [-1 => 'Docasna technicka chyba zpracovani - odeslete prosim datovou zpravu pozdeji', 3 => 'XML zprava nevyhovela kontrole XML schematu'];
             $c = $doc->createElementNS(EetMessage::NS_EET, 'eet:Chyba', $texty[$kod] ?? 'simulovana chyba');

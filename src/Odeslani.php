@@ -75,8 +75,11 @@ final class Odeslani
             throw new DomainException('odpověď neodpovídá XSD: ' . implode('; ', $chyby));
         }
         $pokEl = $r->getElementsByTagNameNS(EetMessage::NS_EET, 'Potvrzeni')->item(0);
-        $uuidOdp = $r->getElementsByTagNameNS(EetMessage::NS_EET, 'Hlavicka')->item(0)->getAttribute('uuid_zpravy');
-        if ($uuidOdp !== $uuid) {
+        // U chybové odpovědi je uuid_zpravy nepovinné (XSD use="optional", příklady chyb -1 a 3
+        // ve specifikaci ho nemají). Porovnává se proto jen tehdy, když v odpovědi je.
+        $hlavicka = $r->getElementsByTagNameNS(EetMessage::NS_EET, 'Hlavicka')->item(0);
+        $uuidOdp = $hlavicka->hasAttribute('uuid_zpravy') ? $hlavicka->getAttribute('uuid_zpravy') : null;
+        if ($uuidOdp !== null ? $uuidOdp !== $uuid : $pokEl instanceof DOMElement) {
             throw new DomainException('odpověď patří k jinému pokusu');
         }
 
